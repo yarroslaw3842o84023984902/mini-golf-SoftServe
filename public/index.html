@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Міні-гольф (lite, з локальним сервером)</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- легенько торкнемося бібліотек -->
+  <script src="https://cdn.jsdelivr.net/npm/lodash@4.17.21/lodash.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <h1>⛳ Міні-гольф для SoftServe</h1>
+    <p class="hint">Введи ім'я, обери рівень і грай. Тягни стрілку від м'яча — сила удару залежить від довжини.</p>
+
+    <div class="panel">
+      <label>Ім'я: <input id="playerName" maxlength="16" placeholder="Alex" /></label>
+      <button id="startBtn">Старт</button>
+      <button id="resetBtn">Перезапустити</button>
+      <label>Рівень:
+        <select id="levelSelect">
+          <option value="0">1</option>
+          <option value="1">2</option>
+          <option value="2">3</option>
+        </select>
+      </label>
+      <span>Удари: <strong id="strokes">0</strong></span>
+      <button id="helpBtn">?</button>
+    </div>
+
+    <div id="helpBox" class="help hidden">
+      <p><strong>Підказка:</strong> клікни по м'ячу, потягни мишкою і відпусти, щоб вдарити.</p>
+      <ul>
+        <li>Блакитні області — вода (ресет)</li>
+        <li>Світло-зелені — гірки (легке прискорення)</li>
+        <li>Фіолетові — платформи (рухаються)</li>
+      </ul>
+    </div>
+
+    <canvas id="game" width="800" height="450"></canvas>
+
+    <div class="panel small">
+      <div>Кращий результат <span id="bestInfo">—</span></div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
